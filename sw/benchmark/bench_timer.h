@@ -28,7 +28,12 @@
  */
 static inline uint32_t bench_cycles_lo(void) {
     uint32_t c;
-    asm volatile("csrr %0, mcycle" : "=r"(c));
+    asm volatile(
+        ".option push\n"
+        ".option arch, +zicsr\n"
+        "csrr %0, mcycle\n"
+        ".option pop"
+        : "=r"(c));
     return c;
 }
 

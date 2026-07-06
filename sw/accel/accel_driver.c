@@ -35,7 +35,7 @@ static void flush_packed_tail(volatile uint32_t *dst, uint32_t *word, uint32_t *
 }
 #endif /* ACCEL_ELEMS_PER_WORD != 4 */
 
-static void write_a_tile(const accel_tile_t *tile) {
+void write_a_tile(const accel_tile_t *tile) {
 #if ACCEL_ELEMS_PER_WORD == 4
   /* INT8 fast path: pointer walk, 4 elements packed per store, no per-element branch. */
   const int8_t   *pa       = &accel_A[tile->m0 * ACC_K + tile->k0];
@@ -64,7 +64,7 @@ static void write_a_tile(const accel_tile_t *tile) {
 #endif
 }
 
-static void write_b_tile(const accel_tile_t *tile) {
+void write_b_tile(const accel_tile_t *tile) {
 #if ACCEL_ELEMS_PER_WORD == 4
   /* INT8 fast path: pointer walk, 4 elements packed per store, no per-element branch. */
   const int8_t   *pb       = &accel_B[tile->k0 * ACC_N + tile->n0];
@@ -93,8 +93,8 @@ static void write_b_tile(const accel_tile_t *tile) {
 #endif
 }
 
-static int wait_done(void) {
-  uint32_t timeout = 1000000u;
+int wait_done(void) {
+  uint32_t timeout = 50000u;
   while (((REG_STATUS & STATUS_DONE_BIT) == 0u) && (timeout != 0u)) {
     timeout--;
   }

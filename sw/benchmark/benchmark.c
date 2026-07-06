@@ -44,6 +44,7 @@
 #include "accel_tiled_gemm.h"
 #include "soc_ctrl.h"
 #include "uart.h"
+#include "bench_timer.h"
 
 /* -------------------------------------------------------------------------
  * bench_result MUST be the FIRST word in DMEM (0x01010000 = DMEM[0]).
@@ -123,6 +124,8 @@ int main(void) {
      * ------------------------------------------------------------------ */
     static volatile int32_t cpu_out[ACC_M * ACC_N];
 
+#ifndef BENCH_SKIP_CPU_GEMM
+    uint32_t cpu_start_cyc = bench_cycles_lo();
     for (int i = 0; i < ACC_M; i++) {
         for (int j = 0; j < ACC_N; j++) {
             int32_t s = 0;
@@ -133,6 +136,10 @@ int main(void) {
             cpu_out[i * ACC_N + j] = s;
         }
     }
+    uint32_t cpu_elapsed = bench_elapsed_lo(cpu_start_cyc);
+    uart_print("cpu_naive: ");
+    print_u32(cpu_elapsed, " cyc\n");
+#endif
 
     /* ------------------------------------------------------------------ *
      * PATH B — Accelerator GEMM (hardware perf counters)                 *

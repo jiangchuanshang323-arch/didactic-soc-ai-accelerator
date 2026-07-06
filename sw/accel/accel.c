@@ -103,7 +103,7 @@ int main(void) {
   volatile uint32_t accum[ACC_M * ACC_N];
   accel_clear_accum(accum);
 
-  accel_tile_status_t status = accel_run_tiled_gemm(accum);
+  accel_tile_status_t status = accel_run_tiled_gemm(accum, 0);
   if (status == ACCEL_TILE_TIMEOUT) {
     uart_print("accel: TIMEOUT waiting for tile\n");
     accel_result = 0xBADD0001u;

@@ -14,7 +14,8 @@ XLEN ?= 32
 PREFIX ?= riscv$(XLEN)-unknown-elf
 ARCH_FLAGS ?= -march=rv32imc -mabi=ilp32
 CC=$(PREFIX)-gcc
-CFLAGS=-O2 -g -ffunction-sections -fdata-sections -Icommon/ -DACC_DIM=16
+ACC_DIM ?= 16
+CFLAGS=-O2 -g -ffunction-sections -fdata-sections -Icommon/ -DACC_DIM=$(ACC_DIM)
 OBJDUMP ?= $(PREFIX)-objdump
 OBJCOPY ?= $(PREFIX)-objcopy
 TEST_SRCS = $(wildcard $(TESTCASE)/*.c)

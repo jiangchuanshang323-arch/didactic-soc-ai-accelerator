@@ -38,6 +38,9 @@ typedef struct {
 uint32_t accel_min_u32(uint32_t a, uint32_t b);
 uint32_t accel_expected_build_info(void);
 int accel_build_info_matches(void);
+void write_a_tile(const accel_tile_t *tile);
+void write_b_tile(const accel_tile_t *tile);
+int wait_done(void);
 accel_tile_status_t accel_run_tile(
     const accel_tile_t *tile,
     volatile uint32_t accum[ACC_M * ACC_N],
